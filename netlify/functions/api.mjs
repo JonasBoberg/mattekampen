@@ -96,11 +96,15 @@ function normalizeAdminState(state) {
 
 async function supabaseRequest(path, options = {}) {
   const projectUrl = process.env.SUPABASE_URL.replace(/\/+$/, "");
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const authorizationHeaders = serviceKey.startsWith("sb_secret_")
+    ? {}
+    : { Authorization: `Bearer ${serviceKey}` };
   const response = await fetch(`${projectUrl}/rest/v1/${path}`, {
     ...options,
     headers: {
-      apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: serviceKey,
+      ...authorizationHeaders,
       "Content-Type": "application/json",
       ...(options.headers || {})
     }
