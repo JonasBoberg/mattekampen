@@ -1,0 +1,5 @@
+.env
+.netlify/
+node_modules/
+mattekampen-data.json
+mattekampen-data.json.tmp
